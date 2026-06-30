@@ -1,0 +1,20 @@
+{
+  "name": "jk-coding-assistant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "JK Coding Assistant - 车载编程助手 featuring Code酱",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "vite build && npx gh-pages -d dist"
+  },
+  "dependencies": {
+    "vue": "^3.4.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.0",
+    "vite": "^5.4.0"
+  }
+}

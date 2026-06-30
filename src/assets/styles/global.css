@@ -1,0 +1,210 @@
+/* ============================================
+   JK Coding Assistant - Global Styles
+   车载编程助手 · Code酱主题
+   ============================================ */
+
+/* CSS Custom Properties */
+:root {
+  /* Background palette */
+  --bg-primary: #0a0e17;
+  --bg-secondary: #111827;
+  --bg-panel: #1a1f2e;
+  --bg-input: #0d1117;
+  --bg-code: #0d1117;
+  --bg-overlay: rgba(10, 14, 23, 0.85);
+
+  /* Accent colors */
+  --accent: #ff3b5c;
+  --accent-glow: #ff6b8a;
+  --accent-light: #ff8099;
+  --accent-dark: #cc0022;
+
+  /* Text colors */
+  --text-primary: #e8e8f0;
+  --text-secondary: #9898b0;
+  --text-muted: #6b6b85;
+  --text-bright: #ffffff;
+
+  /* Neon accents */
+  --neon-blue: #00d4ff;
+  --neon-blue-glow: #66e3ff;
+  --neon-purple: #b347ea;
+  --neon-purple-glow: #d98fff;
+
+  /* JK theme */
+  --jk-black: #1a1a2e;
+  --jk-white: #f0f0f5;
+  --jk-red: #ff3b5c;
+  --jk-red-light: #ff6b8a;
+  --jk-skin: #ffe4c4;
+  --jk-blue-dark: #1a1a3e;
+
+  /* Sizing */
+  --panel-radius: 12px;
+  --panel-padding: 20px;
+  --header-height: 56px;
+  --footer-height: 36px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 300ms ease;
+  --transition-slow: 500ms ease;
+
+  /* Shadows */
+  --shadow-neon-red: 0 0 10px rgba(255, 59, 92, 0.3), 0 0 40px rgba(255, 59, 92, 0.1);
+  --shadow-neon-blue: 0 0 10px rgba(0, 212, 255, 0.3), 0 0 40px rgba(0, 212, 255, 0.1);
+  --shadow-neon-purple: 0 0 10px rgba(179, 71, 234, 0.3), 0 0 40px rgba(179, 71, 234, 0.1);
+  --shadow-panel: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+}
+
+/* Code font areas */
+code, pre, textarea.code-area, .code-font {
+  font-family: 'Fira Code', 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Selection */
+::selection {
+  background: rgba(255, 59, 92, 0.35);
+  color: var(--text-bright);
+}
+
+/* Focus outlines */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Links */
+a {
+  color: var(--neon-blue);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--neon-blue-glow);
+  text-decoration: underline;
+}
+
+/* Utility classes */
+.neon-text-red {
+  color: var(--accent);
+  text-shadow: 0 0 8px rgba(255, 59, 92, 0.5);
+}
+
+.neon-text-blue {
+  color: var(--neon-blue);
+  text-shadow: 0 0 8px rgba(0, 212, 255, 0.5);
+}
+
+.neon-text-purple {
+  color: var(--neon-purple);
+  text-shadow: 0 0 8px rgba(179, 71, 234, 0.5);
+}
+
+/* HUD scan line animation */
+@keyframes scanLine {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+@keyframes hudPulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes glowBreath {
+  0%, 100% {
+    box-shadow: 0 0 5px var(--accent), 0 0 20px rgba(255, 59, 92, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 15px var(--accent), 0 0 50px rgba(255, 59, 92, 0.4), 0 0 80px rgba(255, 59, 92, 0.1);
+  }
+}
+
+@keyframes ponytailSway {
+  0%, 100% { transform: rotate(-3deg); }
+  25% { transform: rotate(2deg); }
+  50% { transform: rotate(-2deg); }
+  75% { transform: rotate(3deg); }
+}
+
+@keyframes typingDot {
+  0%, 60%, 100% { opacity: 0.3; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-4px); }
+}
+
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes particleFloat {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-60px) translateX(10px); opacity: 0; }
+}
